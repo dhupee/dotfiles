@@ -35,6 +35,13 @@ encryption = "age"
     ]
 {{end}}
 
+{{if (and (not $useNix) (ne .chezmoi.os "windows")) }}
+[hooks.apply.pre]
+    # command = ".scripts/ps/copy-profile.ps1"
+    command = "bash"
+    args = [".scripts/bash/config-symlinker.sh"]
+{{end}}
+
 {{if eq .chezmoi.os "windows"}}
 [hooks.apply.post]
     # command = ".scripts/ps/copy-profile.ps1"

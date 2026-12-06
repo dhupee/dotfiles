@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+
+CHEZMOI_DIR=$(chezmoi source-path)
+
+# declare pairs of directory
+declare -A dir_pairs=(
+  # Helix
+  ["$CHEZMOI_DIR/dot_nix-configs/config/helix/config.toml"]="$CHEZMOI_DIR/dot_config/helix/"
+
+  # # nvim
+  # ["$CHEZMOI_DIR/dot_nix-configs/config/nvim/init.lua"]=".config/nvim/init.lua"
+  # ["$CHEZMOI_DIR/dot_nix-configs/config/nvim/dot_luarc.json"]=".config/nvim/.luarc.json"
+  # ["$CHEZMOI_DIR/dot_nix-configs/config/nvim/dot_neoconf.json"]=".config/nvim/.neoconf.json"
+  # ["$CHEZMOI_DIR/dot_nix-configs/config/nvim/stylua.toml"]=".config/nvim/stylua.toml"
+  # ["$CHEZMOI_DIR/dot_nix-configs/config/nvim/lua"]=".config/nvim/lua"
+  # ["$CHEZMOI_DIR/mutable-configs/nvim/lazy-lock.json"]=".config/nvim/lazy-lock.json"
+  # ["$CHEZMOI_DIR/mutable-configs/nvim/lazyvim.json"]=".config/nvim/lazyvim.json"
+
+)
+
+for src in "${!dir_pairs[@]}"; do
+  dest="${dir_pairs[$src]}"
+
+  # echo "$i"="${dir_pairs[$i]}"
+  ln -s "$src" "$dest"
+done
