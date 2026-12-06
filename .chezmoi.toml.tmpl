@@ -2,7 +2,8 @@
 encryption = "age"
 
 # Prompted values are stored in the generated chezmoi config.
-{{- $machineRole := promptChoiceOnce . "machineRole" "What role does this machine serve?" (list "personal" "work" "shared" "server" "mobile" "temporary") "personal" -}}
+{{- $machineRole := promptChoiceOnce . "machineRole" "What role does this machine serve?" (list "personal" "work" "shared" "server" "temporary") "personal" -}}
+{{- $useNix := promptBoolOnce . "useNix" "Do you need Nix for this setup?" (or (eq .chezmoi.os "linux") (eq .chezmoi.os "darwin") ) -}}
 {{- $personalAssets := promptBoolOnce . "personalAssets" "Deploy personal desktop assets (Wallpapers)?" (eq $machineRole "personal") -}}
 {{- $deployPrivateFiles := promptBoolOnce . "deployPrivateFiles" "Deploy personal private files (SSH keys, Secrets)?" false -}}
 
@@ -19,6 +20,7 @@ encryption = "age"
 
 [data]
     machineRole = {{ $machineRole | quote }}
+    useNix = {{ $useNix }}
     personalAssets = {{ $personalAssets }}
     deployPrivateFiles = {{ $deployPrivateFiles }}
 
