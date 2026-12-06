@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+# declare pairs of directory
+declare -A dir_pairs
+
+dir_pairs=(
+	# nvim
+	["./dot_nix-configs/config/nvim/init.lua"]=""
+)
+
+for src in "${!dir_pairs[@]}"; do
+	dest="${dir_pairs[$src]}"
+
+	# echo "$i"="${dir_pairs[$i]}"
+	ln -s "$src" "$dest"
+done
