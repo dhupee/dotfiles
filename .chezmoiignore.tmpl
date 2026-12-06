@@ -20,9 +20,7 @@ img
 {{ if (or (eq .chezmoi.os "linux") (eq .chezmoi.os "darwin")) }}
 AppData
 OneDrive
-.gitconfig
 .wslconfig
-# .node-red
 .config/powershell
 .config/scoop
 .psmux.conf
@@ -37,6 +35,14 @@ Templates
 # --- Machine role ---
 {{ if ne .machineRole "personal" }}
 .torrents
+{{ end }}
+
+# --- Use Nix or not ---
+{{ if .useNix }}
+.config/nvim
+.gitconfig
+{{ else }}
+.nix-configs
 {{ end }}
 
 # --- Personal assets ---
