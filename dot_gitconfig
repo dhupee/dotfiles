@@ -11,3 +11,9 @@
 [safe]
 	directory = D:/Documents/kcci-ugm-diary
 	directory = G:/Documents/kcci-ugm-diary
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
